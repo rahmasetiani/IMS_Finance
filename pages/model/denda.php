@@ -45,8 +45,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 ?>
 
 <script>
-document.getElementById('btn_reset_denda').addEventListener('click', function() {
-    window.location.href = window.location.pathname;
+document.addEventListener('DOMContentLoaded', function () {
+  const btn = document.getElementById('btn_reset_denda');
+  if (!btn) return;
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    // opsional: reset form di sisi klien
+    const form = document.getElementById('form_denda');
+    if (form) form.reset();
+
+    // reload sebagai GET untuk menghapus hasil POST ($denda_list)
+    const url = window.location.origin + window.location.pathname;
+    window.location.replace(url); // ganti history, hindari prompt re-POST
+  });
 });
 </script>
+
 </div>

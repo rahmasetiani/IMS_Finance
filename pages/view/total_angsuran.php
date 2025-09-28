@@ -28,11 +28,11 @@ require_once __DIR__ . '/../model/total_angsuran.php';
                     </div>
                 </div>
                 <div class="mt-4 d-flex justify-content-end gap-2">
-                    <button type="submit_total" id="btn_hitung_total" class="btn btn-success btn-lg">
-                        <i class="bi bi-search"></i> Hitung Total Angsuran
+                    <button type="submit" id="btn_hitung_total" class="btn btn-success btn-lg">
+                    <i class="bi bi-search"></i> Hitung Total Angsuran
                     </button>
-                    <button type="button_total" id="btn_reset_total" class="btn btn-outline-danger btn-lg">
-                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                    <button type="button" id="btn_reset_total" class="btn btn-outline-danger btn-lg">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset
                     </button>
                 </div>
             </form>
@@ -59,12 +59,6 @@ require_once __DIR__ . '/../model/total_angsuran.php';
         </table>
     <?php endif; ?>
 </div>
-
-<script>
-document.getElementById("reset_total_anggsuran_Btn").addEventListener("click", function() {
-    window.location.href = window.location.pathname; 
-});
-</script>
 <?php
 
 require_once __DIR__ . '/footer.php';

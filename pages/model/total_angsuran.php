@@ -37,3 +37,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const btn = document.getElementById('btn_reset_total');
+  if (!btn) return;
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    // optional: reset input di form tanpa reload
+    const form = document.getElementById('form_total');
+    if (form) form.reset();
+
+    // reload sebagai GET agar menghapus hasil POST ($showResult)
+    const url = window.location.origin + window.location.pathname;
+    window.location.replace(url); // hindari “Confirm Form Resubmission”
+  });
+});
+</script>
+
